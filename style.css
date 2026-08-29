@@ -1,0 +1,582 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+    background: #0d1726;
+}
+
+section.bg-dark {
+    min-height: 100vh;
+    padding: 35px 0;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(255, 193, 7, 0.14), transparent 30%),
+        radial-gradient(circle at 90% 85%, rgba(0, 123, 255, 0.14), transparent 30%),
+        linear-gradient(135deg, #0b1220, #17263b, #0b1627) !important;
+    background-size: 180% 180%;
+    animation: bgMove 12s ease-in-out infinite alternate;
+}
+
+section.bg-dark::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    top: -130px;
+    left: -100px;
+    border-radius: 50%;
+    background: rgba(255, 193, 7, 0.08);
+    animation: floatOne 8s ease-in-out infinite;
+}
+
+section.bg-dark::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: -150px;
+    bottom: -160px;
+    border-radius: 50%;
+    background: rgba(13, 110, 253, 0.08);
+    animation: floatTwo 10s ease-in-out infinite;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+}
+
+#studentRegistration {
+    width: 100%;
+}
+
+.card-registration {
+    width: 100%;
+    border: none !important;
+    border-radius: 24px !important;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow:
+        0 25px 75px rgba(0, 0, 0, 0.35),
+        0 0 35px rgba(255, 193, 7, 0.06);
+    animation: cardShow 0.9s ease-out;
+}
+
+.card-registration .row.g-0 {
+    min-height: 720px;
+    align-items: stretch;
+}
+
+.image-section {
+    position: relative;
+    display: flex;
+    min-height: 720px;
+    height: 100%;
+    overflow: hidden;
+    background: #e9ecef;
+}
+
+.registration-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 720px;
+    object-fit: cover;
+    object-position: center;
+    border: 0 !important;
+    border-radius: 0 !important;
+    animation: imageShow 1.2s ease-out;
+    transition: transform 1s ease, filter 0.7s ease;
+}
+
+.image-section:hover .registration-image {
+    transform: scale(1.04);
+    filter: brightness(1.04) saturate(1.05);
+}
+
+.card-registration .col-xl-6:last-child {
+    min-width: 0;
+    background: #ffffff;
+}
+
+.card-registration .card-body {
+    position: relative;
+    width: 100%;
+    min-height: 720px;
+    padding: 45px !important;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.card-registration .card-body::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #ffc107, #ff9800, #ffc107);
+    animation: sideGlow 3s ease-in-out infinite;
+}
+
+.card-registration h3 {
+    position: relative;
+    margin-bottom: 38px !important;
+    color: #1e2735;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    opacity: 0;
+    animation: titleShow 0.8s 0.5s ease forwards;
+}
+
+.card-registration h3::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 4px;
+    margin-top: 12px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    animation: underlineShow 0.8s 1.2s ease forwards;
+}
+
+.card-registration .row {
+    --bs-gutter-x: 1rem;
+}
+
+.card-registration .mb-4 {
+    margin-bottom: 18px !important;
+}
+
+.card-registration .form-outline,
+.card-registration .d-md-flex,
+.card-registration .row > div,
+.card-registration .d-flex.justify-content-end {
+    opacity: 0;
+    animation: fieldShow 0.65s ease forwards;
+}
+
+.card-registration .form-outline:nth-of-type(1) {
+    animation-delay: 1.25s;
+}
+
+.card-registration .form-outline:nth-of-type(2) {
+    animation-delay: 1.35s;
+}
+
+.card-registration .form-outline:nth-of-type(3) {
+    animation-delay: 1.45s;
+}
+
+.card-registration .form-outline:nth-of-type(4) {
+    animation-delay: 1.55s;
+}
+
+.card-registration .d-md-flex {
+    animation-delay: 1.65s;
+}
+
+.card-registration .row > div:nth-child(1) {
+    animation-delay: 1.2s;
+}
+
+.card-registration .row > div:nth-child(2) {
+    animation-delay: 1.3s;
+}
+
+.card-registration .form-control,
+.card-registration .form-select {
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 14px;
+    border: 1px solid #d9dee7;
+    border-radius: 12px;
+    background: #f8fafc;
+    color: #212529;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.card-registration .form-control:hover,
+.card-registration .form-select:hover {
+    background: #ffffff;
+    border-color: #b8c1ce;
+    transform: translateY(-2px);
+}
+
+.card-registration .form-control:focus,
+.card-registration .form-select:focus {
+    background: #ffffff;
+    border-color: #ffc107;
+    outline: none;
+    transform: translateY(-3px);
+    box-shadow:
+        0 8px 20px rgba(255, 193, 7, 0.12),
+        0 0 0 4px rgba(255, 193, 7, 0.1);
+}
+
+.card-registration .form-label {
+    color: #596273;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.card-registration h6 {
+    color: #495057;
+    font-weight: 700;
+}
+
+.card-registration .form-check {
+    margin-right: 18px !important;
+    transition: transform 0.25s ease;
+}
+
+.card-registration .form-check:hover {
+    transform: translateY(-2px);
+}
+
+.card-registration .form-check-input {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-registration .form-check-input:hover {
+    transform: scale(1.12);
+}
+
+.card-registration .form-check-input:checked {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.1);
+}
+
+.card-registration .form-check-label {
+    cursor: pointer;
+    color: #4b5563;
+}
+
+.card-registration .pt-3 {
+    margin-top: 8px;
+    animation-delay: 1.9s !important;
+}
+
+.card-registration .btn {
+    position: relative;
+    overflow: hidden;
+    min-height: 48px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 11px;
+    font-weight: 700;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.card-registration .btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 75%;
+    height: 100%;
+    transform: skewX(-25deg);
+    background: rgba(255, 255, 255, 0.35);
+    transition: left 0.6s ease;
+}
+
+.card-registration .btn:hover::before {
+    left: 140%;
+}
+
+.card-registration .btn-light {
+    background: #eef1f5;
+    color: #495057;
+}
+
+.card-registration .btn-light:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-registration .btn-warning {
+    background: linear-gradient(135deg, #ffc107, #ff9800, #ffc107);
+    background-size: 200% 200%;
+    color: #212529;
+    box-shadow: 0 8px 22px rgba(255, 152, 0, 0.25);
+    animation: buttonMove 3s ease-in-out infinite;
+}
+
+.card-registration .btn-warning:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow:
+        0 12px 28px rgba(255, 152, 0, 0.34),
+        0 0 20px rgba(255, 193, 7, 0.15);
+}
+
+.card-registration .btn-warning:active {
+    transform: scale(0.97);
+}
+
+@keyframes bgMove {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+@keyframes floatOne {
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(35px, 25px);
+    }
+}
+
+@keyframes floatTwo {
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-30px, -25px);
+    }
+}
+
+@keyframes cardShow {
+    from {
+        opacity: 0;
+        transform: translateY(55px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes imageShow {
+    from {
+        opacity: 0;
+        transform: scale(1.12);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes sideGlow {
+    0%,
+    100% {
+        opacity: 0.7;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes titleShow {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes underlineShow {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 75px;
+    }
+}
+
+@keyframes fieldShow {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes buttonMove {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@media (max-width: 1199px) {
+    section.bg-dark {
+        padding: 25px 0;
+    }
+
+    .card-registration .row.g-0 {
+        min-height: 650px;
+    }
+
+    .image-section,
+    .registration-image,
+    .card-registration .card-body {
+        min-height: 650px;
+    }
+
+    .card-registration .card-body {
+        padding: 32px !important;
+    }
+
+    .card-registration h3 {
+        font-size: 26px;
+        margin-bottom: 30px !important;
+    }
+}
+
+@media (max-width: 991px) {
+    .card-registration .row.g-0 {
+        min-height: auto;
+    }
+
+    .image-section {
+        display: none !important;
+    }
+
+    .card-registration .card-body {
+        min-height: auto;
+        padding: 35px !important;
+    }
+
+    .card-registration h3 {
+        font-size: 28px;
+    }
+
+    .card-registration .row > .col-md-6 {
+        width: 50%;
+    }
+}
+
+@media (max-width: 767px) {
+    section.bg-dark {
+        min-height: 100vh;
+        padding: 12px 0;
+    }
+
+    .container {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    .card-registration {
+        border-radius: 17px !important;
+    }
+
+    .card-registration .card-body {
+        padding: 24px 20px !important;
+    }
+
+    .card-registration h3 {
+        font-size: 23px;
+        line-height: 1.3;
+        margin-bottom: 28px !important;
+    }
+
+    .card-registration .row > .col-md-6 {
+        width: 100%;
+    }
+
+    .card-registration .form-control,
+    .card-registration .form-select {
+        min-height: 49px;
+    }
+
+    .card-registration .d-md-flex {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .card-registration .form-check {
+        margin-right: 5px !important;
+    }
+
+    .card-registration .d-flex.justify-content-end {
+        justify-content: center !important;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .card-registration .btn {
+        min-width: 120px;
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    section.bg-dark {
+        padding: 8px 0;
+    }
+
+    .card-registration .card-body {
+        padding: 20px 15px !important;
+    }
+
+    .card-registration h3 {
+        font-size: 21px;
+        letter-spacing: 0.5px;
+    }
+
+    .card-registration .form-control,
+    .card-registration .form-select {
+        min-height: 47px;
+        font-size: 14px;
+    }
+
+    .card-registration .form-label {
+        font-size: 12px;
+    }
+
+    .card-registration .btn {
+        min-width: 110px;
+        font-size: 13px;
+    }
+}
